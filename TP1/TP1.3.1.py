@@ -17,16 +17,14 @@ import numpy as np
 # picam2.stop()
 # image = picam2.capture_array()
 
-my_confs = np.array([[640,480], [1280,720],[1920,1080],[2592,1944]])
+my_confs = np.array([(640,480), (1296,972),(1920,1080),(2592,1944)])
 
 nb_confs = my_confs.shape[0]
 
 for i in range(nb_confs):
     print("\nConf ",i+1," : ", my_confs[i])
     picam2 = Picamera2()
-    h_res = my_confs[i][0]
-    v_res = my_confs[i][1]
-    config = picam2.create_preview_configuration(main={"size": (h_res,v_res),"format": "RGB888"})
+    config = picam2.create_preview_configuration(main={"size": my_confs[i],"format": "RGB888"})
     picam2.configure(config)
     picam2.start()
     time.sleep(2)
@@ -34,7 +32,7 @@ for i in range(nb_confs):
 
 
     shape = image.shape
-    print("Spape : ",shape)
+    print("Shape : ",shape)
 
     nb = image.nbytes
     print("Size in memory :", nb)
