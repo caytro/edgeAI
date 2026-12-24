@@ -18,3 +18,10 @@ Pour isoler l'impact des traitements, nous conserverons dans un premier temps un
 |D|	C + seuillage Otsu|
 |E|	D + détection des contours|
 |F| E + filtrage des contours par aire|
+
+# TP1.5.2.1
+
+## Objectifs
+Analyse statistique de la variabilité des temps de traitement individuels 
+Calcul des min, mean, med, max, ecart-type, percentile 95 et 99
+

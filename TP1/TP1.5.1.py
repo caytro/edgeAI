@@ -7,9 +7,9 @@ import cv2 as cv
 import time
 import numpy as np
 import sys
-from statistics import fmean, mean
+from statistics import fmean, mean, median, pstdev
 
-show_images = True
+show_images = False
 
 t0 = 0
 t1 = 0
@@ -59,9 +59,10 @@ if (not show_images): durations["showImage"].append(0)
 
 start_time = time.perf_counter()
 cpt = 0
-print ("Démarrage de la capture 30s, press 'q' to stop")
+capture_duration = 30
+print ("Démarrage de la capture ",capture_duration,"s, press 'q' to stop")
 
-while (time.perf_counter() < start_time + 30) :
+while (time.perf_counter() < start_time + capture_duration) :
     t1 = time.perf_counter()
     image = picam2.capture_array()
     appendDuration("capture")
@@ -131,6 +132,15 @@ if (duree_capture > 0):
 cv.destroyAllWindows()
 print("\n=================================\n")
 print("Calcul des moyennes...")
+print("|  Phase           |  Min        |  Mean       |  Med        |  Max        |  Dev        |  P95        |  P99        ")
 for phase in phases:
-    print(f"{phase:12s} : {fmean(durations[phase]) * 1000:.3f} ms")
+    print(f"|{phase:12s} : \
+    {min(durations[phase]) * 1000:06.3f} ms \
+    {fmean(durations[phase]) * 1000:06.3f} ms \
+    {median(durations[phase]) * 1000:06.3f} ms \
+    {max(durations[phase]) * 1000:06.3f} ms \
+    {pstdev(durations[phase]) * 1000:06.3f} ms \
+    {np.percentile(durations[phase],95) * 1000:06.3f} ms \
+    {np.percentile(durations[phase],99) * 1000:06.3f} ms \
+    ")
 
